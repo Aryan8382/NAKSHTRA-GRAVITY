@@ -1,0 +1,24 @@
+Project: nakshatra-new-site
+Run Date: October 27, 2026
+
+## How to Run the Project
+
+### Development Server
+- Using npm:
+  npm run dev
+- Or directly with Vite:
+  npx vite
+  (or `npx vite --open` to automatically open the browser)
+  - Available at: http://localhost:5173/
+
+### Build for Production
+npm run build
+  - Compiles TypeScript (tsc) and bundles with Vite
+  - Output goes to the /dist folder
+
+### Preview Production Build
+npm run preview
+  - Serves the /dist build locally for preview
+
+## Current Status
+Dev server started successfully on http://localhost:5173/

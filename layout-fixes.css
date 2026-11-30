@@ -1,0 +1,733 @@
+/* ==========================================================================
+   GRAVITY — LAYOUT FIXES OVERRIDE
+   Loaded last so these rules win over style.css and cinematic.css.
+   Only layout, spacing and sizing — NO color, font or content changes.
+   ========================================================================== */
+
+/* ──────────────────────────────────────────────────────────────────────────
+   0. GLOBAL: --nav-h measured by JS (ResizeObserver); fallback 84px.
+      Sections fill one screen below the nav, content centred.
+   ────────────────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-padding-top: var(--nav-h, 84px);
+}
+
+/* Every named section: one screen, flex-column, centred, no overflow */
+.intro-section,
+.spaces-section,
+.amenities-section,
+.stars-pillar-section,
+.legacy-section,
+.timeline-section,
+.leadership-section,
+.location-section,
+.estimator-section,
+.inquiry-section {
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3.5rem, 10vh, 7rem) 0;
+  box-sizing: border-box;
+  overflow: visible; /* never clip content */
+}
+
+/* section-container must not overflow its parent */
+.section-container {
+  width: 100%;
+  max-width: var(--container-max, 1380px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 2.5vw, 48px);
+  padding-right: clamp(20px, 2.5vw, 48px);
+}
+
+/* Shared header row: tighter bottom margin so it doesn't eat all the height */
+.section-header-row {
+  margin-bottom: clamp(8px, 1.4vh, 20px);
+}
+
+/* Tighter section titles on short screens */
+.section-title {
+  font-size: clamp(1.45rem, 2.4vw, 2.8rem);
+  line-height: 1.12;
+}
+
+/* HERO: padding-top already includes the nav height, so the hero itself must be
+   a FULL screen tall. Before, it was 100svh minus nav, leaving a strip of the
+   next (dark gallery) section visible underneath it. */
+.hero-section {
+  min-height: 100svh;
+  padding-bottom: clamp(20px, 3.5vh, 44px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   1. THE VISION  (#introduction / .intro-section)
+      Root cause: tiny padding leaves content pressed against the top;
+      the intro-header eats too much vertical space.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.intro-section .intro-header {
+  margin-bottom: clamp(6px, 1.2vh, 16px);
+}
+
+.intro-section .editorial-heading {
+  font-size: clamp(1.05rem, 1.8vw, 2rem);
+  line-height: 1.22;
+}
+
+.intro-section .intro-grid {
+  gap: clamp(16px, 2.8vw, 40px);
+  /* Both columns must stay within their share */
+  align-items: stretch;
+}
+
+.intro-section .intro-grid > * {
+  min-width: 0;
+}
+
+/* Shrink the image so it doesn't push the section taller than the viewport */
+.intro-section .editorial-img {
+  height: clamp(140px, 18vh, 260px);
+}
+
+/* Compact pillar items */
+.intro-section .intro-pillars-list {
+  gap: clamp(4px, 0.7vh, 8px);
+}
+
+.intro-section .pillar-mini {
+  padding: clamp(5px, 0.7vh, 8px) clamp(8px, 1vw, 14px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   2. RESIDENCES  (#residences / .spaces-section)
+      Root cause: right column overflows because
+        a) no min-width: 0 on grid children
+        b) .section-header-row .header-right has max-width: 480px which
+           makes tabs push off screen on 1366px
+        c) space-photo has a fixed-ish height that's too tall on 768px
+   ────────────────────────────────────────────────────────────────────────── */
+
+.spaces-section .section-header-row {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Remove the hard max-width on the right column so it can share the row */
+.spaces-section .section-header-row .header-right {
+  max-width: none;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Tabs: allow horizontal scroll if they overflow, never push off-screen */
+.spaces-section .spaces-tab-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.spaces-section .spaces-tab-nav::-webkit-scrollbar { display: none; }
+
+/* Main 2-col grid: fix the overflow */
+.spaces-section .space-display-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Both grid children MUST have min-width: 0 to respect grid boundaries */
+.spaces-section .space-display-grid > * {
+  min-width: 0;
+}
+
+/* Image: scale with viewport height */
+.spaces-section .space-image-column,
+.spaces-section .space-img-frame {
+  height: 100%;
+}
+.spaces-section .space-photo {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(260px, 46vh, 520px);
+  object-fit: cover;
+  display: block;
+}
+
+/* Right column: no padding-right that would cause overflow */
+.spaces-section .space-info-column {
+  padding-right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+/* Compact the headline on small viewports */
+.spaces-section .space-headline {
+  font-size: clamp(1.1rem, 1.7vw, 1.9rem);
+  margin-bottom: clamp(3px, 0.6vh, 6px);
+}
+
+/* Compact the lead paragraph */
+.spaces-section .space-lead {
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+/* Metrics grid: keep it tight */
+.spaces-section .space-metrics-grid {
+  gap: clamp(6px, 0.8vh, 10px);
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+}
+
+.spaces-section .space-metric-box {
+  padding: clamp(5px, 0.7vh, 9px) clamp(8px, 0.9vw, 12px);
+}
+
+.spaces-section .sm-val {
+  font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+}
+
+/* CTA buttons: compact */
+.spaces-section .space-cta-row .btn-primary,
+.spaces-section .space-cta-row .btn-ghost,
+.spaces-section .space-cta-row .btn-secondary {
+  padding: clamp(6px, 0.9vh, 10px) clamp(12px, 1.2vw, 18px);
+  font-size: clamp(0.72rem, 0.8vw, 0.8rem);
+  white-space: nowrap;
+}
+
+/* Tab content area: remove extra margin */
+.spaces-section .spaces-tab-content {
+  margin-top: clamp(6px, 1vh, 12px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   3. DEVELOPER  (#legacy / .legacy-section)
+      Root cause: landmark images are too tall and the stats / text area
+      at top takes too much space, pushing cards off the bottom.
+      The whole section must compress to fit one screen.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.legacy-section .legacy-intro-grid {
+  margin-bottom: clamp(6px, 1vh, 14px);
+  gap: clamp(12px, 2vw, 28px);
+  align-items: start;
+}
+
+.legacy-section .legacy-main-title {
+  font-size: clamp(1.1rem, 1.6vw, 1.9rem);
+  margin-bottom: clamp(3px, 0.5vh, 6px);
+}
+
+.legacy-section .legacy-subtitle {
+  margin-bottom: clamp(4px, 0.6vh, 8px);
+}
+
+.legacy-section .legacy-brand-quote {
+  padding: clamp(4px, 0.6vh, 8px) clamp(8px, 0.9vw, 12px);
+}
+
+.legacy-section .legacy-brand-quote p {
+  font-size: clamp(0.74rem, 0.82vw, 0.88rem);
+}
+
+.legacy-section .legacy-stats-col {
+  gap: clamp(5px, 0.7vh, 8px);
+}
+
+.legacy-section .legacy-stat-card {
+  padding: clamp(5px, 0.7vh, 9px) clamp(8px, 0.9vw, 12px);
+}
+
+.legacy-section .stat-big-num {
+  font-size: clamp(1.1rem, 1.5vw, 1.6rem);
+}
+
+.legacy-section .stat-title {
+  font-size: clamp(0.7rem, 0.78vw, 0.8rem);
+}
+
+.legacy-section .stat-desc {
+  font-size: clamp(0.62rem, 0.68vw, 0.72rem);
+  display: block;
+}
+
+/* Landmark showcase */
+.legacy-section .landmark-showcase {
+  padding-top: clamp(6px, 0.9vh, 12px);
+}
+
+.legacy-section .landmark-header {
+  margin-bottom: clamp(5px, 0.7vh, 9px);
+}
+
+.legacy-section .landmark-section-heading {
+  font-size: clamp(0.9rem, 1.1vw, 1.2rem);
+}
+
+.legacy-section .landmark-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 0.8vw, 12px);
+}
+
+/* Card images: taller so they fill the available space evenly */
+.legacy-section .landmark-img-wrap {
+  height: clamp(80px, 12vh, 160px);
+}
+
+.legacy-section .landmark-info {
+  padding: clamp(4px, 0.6vh, 7px) clamp(6px, 0.7vw, 10px);
+}
+
+.legacy-section .landmark-name {
+  font-size: clamp(0.74rem, 0.8vw, 0.84rem);
+}
+
+.legacy-section .landmark-spec {
+  font-size: clamp(0.62rem, 0.68vw, 0.72rem);
+}
+
+/* Show stat descriptions again on wide screens */
+@media (min-width: 1440px) {
+  .legacy-section .stat-desc {
+    display: block;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   4. LEADERSHIP  (#leadership / .leadership-section)
+      Root cause: cards are small and don't scale up to fill the screen.
+      Photo height is too small, leaving a large empty gap at the bottom.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.leadership-section .section-header-row {
+  margin-bottom: clamp(10px, 1.6vh, 22px);
+}
+
+.leadership-section .leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(12px, 1.8vw, 24px);
+  align-items: stretch;
+}
+
+/* Each card: fill the available height */
+.leadership-section .leader-card {
+  display: grid;
+  grid-template-columns: clamp(130px, 15vw, 200px) 1fr;
+  min-width: 0;
+  /* stretch to fill grid row height */
+  align-self: stretch;
+}
+
+/* Leader photo: scale with viewport height */
+.leadership-section .leader-image-frame {
+  height: auto;
+  min-height: clamp(160px, 24vh, 320px);
+}
+
+.leadership-section .leader-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.leadership-section .leader-content {
+  padding: clamp(10px, 1.5vh, 20px) clamp(12px, 1.4vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(4px, 0.6vh, 8px);
+}
+
+.leadership-section .leader-name {
+  font-size: clamp(1rem, 1.4vw, 1.4rem);
+}
+
+.leadership-section .leader-quote {
+  font-size: clamp(0.76rem, 0.86vw, 0.9rem);
+  margin-bottom: clamp(3px, 0.5vh, 6px);
+}
+
+.leadership-section .leader-bio {
+  font-size: clamp(0.7rem, 0.78vw, 0.82rem);
+  line-height: 1.38;
+  margin-bottom: clamp(4px, 0.7vh, 8px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   5. GALLERY  (#film)
+      Heading clearly separated from navbar (≥2rem) and image (≥1.5rem).
+      Image fills all remaining height without pushing the heading down.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* The film stage is already sticky top: var(--nav-h).
+   Top padding = visual gap between navbar and heading.
+   Gap between children = visual gap between heading and image. */
+.film-stage {
+  padding-top: clamp(2rem, 3vh, 2.5rem);
+  padding-bottom: clamp(0.8rem, 1.2vh, 1.5rem);
+  padding-left: 24px;
+  padding-right: 24px;
+  gap: clamp(1.5rem, 2vh, 2rem);
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   6. AMENITIES  (#amenities)
+      5-column grid needs to compress on 768px viewport.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.amenities-section .amenities-grid {
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.amenities-section .amenity-card {
+  padding: clamp(14px, 1.8vh, 20px) clamp(12px, 1.2vw, 18px);
+}
+
+.amenities-section .amenity-name {
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+}
+
+.amenities-section .amenity-detail {
+  font-size: clamp(0.72rem, 0.78vw, 0.84rem);
+  line-height: 1.4;
+}
+
+/* Five Pillars — proportional luxury sizing */
+#five-stars.stars-pillar-section .pillar-display-card {
+  padding: clamp(18px, 2.2vh, 28px) clamp(16px, 2vw, 32px);
+  gap: clamp(16px, 2.2vw, 32px);
+}
+
+.stars-pillar-section .pillar-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+.stars-pillar-section .pillar-paragraph {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 0.98vw, 1.02rem);
+  line-height: 1.65;
+  color: #E2DDD3;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
+}
+
+#five-stars.stars-pillar-section .pillar-img {
+  height: clamp(180px, 26vh, 280px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   8. TIMELINE  (#timeline / .timeline-section)
+   ────────────────────────────────────────────────────────────────────────── */
+
+.timeline-section .node-body {
+  min-height: clamp(90px, 12vh, 140px);
+  padding: clamp(8px, 1.2vh, 14px) clamp(8px, 0.9vw, 12px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   9. LOCATION  (#location / .location-section)
+   ────────────────────────────────────────────────────────────────────────── */
+
+.location-section .radar-centerpiece {
+  height: clamp(150px, 21vh, 260px);
+}
+
+.location-section .loc-point-item {
+  padding: clamp(5px, 0.7vh, 8px) clamp(10px, 1vw, 14px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   10. INVEST / ESTIMATOR  (#estimator / .estimator-section)
+   ────────────────────────────────────────────────────────────────────────── */
+
+.estimator-section .estimator-calculator-box {
+  padding: clamp(10px, 1.5vh, 22px) clamp(14px, 1.8vw, 28px);
+  gap: clamp(14px, 2vw, 32px);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   11. PREVENT HORIZONTAL OVERFLOW
+       Root cause: elements wider than their parents.
+       min-width: 0 on all grid/flex children resolves most cases.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.section-header-row > * {
+  min-width: 0;
+}
+
+.intro-grid > *,
+.space-display-grid > *,
+.pillar-display-card > *,
+.legacy-intro-grid > *,
+.leadership-grid > *,
+.location-layout-grid > *,
+.estimator-calculator-box > * {
+  min-width: 0;
+}
+
+/* Body-level: clip content that tries to escape horizontally, but don't hide
+   vertical scroll — overflow-x: clip is safer than hidden (no scroll-context) */
+body {
+  overflow-x: clip;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   12. FILL THE SCREEN
+       Content scales with viewport height so sections on tall/wide monitors
+       are not small blocks floating in empty bands, while short screens
+       simply grow taller instead of clipping.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Residences */
+.spaces-section .space-headline { font-size: clamp(1.4rem, 2.1vw, 2.3rem); }
+.spaces-section .space-lead { font-size: clamp(0.88rem, 0.95vw, 1.02rem); margin-bottom: clamp(10px, 1.6vh, 20px); }
+.spaces-section .space-metrics-grid { gap: clamp(8px, 1.2vh, 14px); margin-bottom: clamp(12px, 2vh, 24px); }
+.spaces-section .space-metric-box { padding: clamp(8px, 1.3vh, 16px) clamp(12px, 1.1vw, 18px); }
+.spaces-section .space-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Five Pillars — compact medium breakpoint */
+#five-stars.stars-pillar-section .pillar-display-card { align-items: stretch; }
+.stars-pillar-section .pillar-headline { font-size: clamp(1.6rem, 2.2vw, 2.4rem); letter-spacing: -0.015em; line-height: 1.15; }
+.stars-pillar-section .pillar-paragraph { font-size: clamp(0.9rem, 1vw, 1.05rem); line-height: 1.65; margin-bottom: clamp(12px, 1.8vh, 22px); }
+#five-stars.stars-pillar-section .pillar-img { height: 100%; width: 100%; object-fit: cover; object-position: center; }
+
+/* Developer */
+.legacy-section .legacy-intro-grid { margin-bottom: clamp(16px, 3vh, 36px); }
+.legacy-section .legacy-main-title { font-size: clamp(1.5rem, 2.3vw, 2.5rem); }
+.legacy-section .legacy-stat-card { padding: clamp(10px, 1.6vh, 20px) clamp(12px, 1.2vw, 20px); }
+.legacy-section .stat-big-num { font-size: clamp(1.4rem, 2vw, 2.1rem); }
+.legacy-section .stat-title { font-size: clamp(0.82rem, 0.9vw, 0.98rem); }
+.legacy-section .stat-desc { font-size: clamp(0.72rem, 0.78vw, 0.84rem); }
+.legacy-section .landmark-img-wrap { height: clamp(120px, 19vh, 230px); }
+.legacy-section .landmark-info { padding: clamp(8px, 1.2vh, 14px) clamp(10px, 1vw, 16px); }
+.legacy-section .landmark-name { font-size: clamp(0.9rem, 1vw, 1.05rem); }
+.legacy-section .landmark-spec { font-size: clamp(0.74rem, 0.8vw, 0.86rem); }
+
+/* Leadership */
+.leadership-section .leader-card { grid-template-columns: clamp(150px, 19vw, 300px) minmax(0, 1fr); }
+.leadership-section .leader-image-frame { min-height: clamp(280px, 44vh, 480px); }
+.leadership-section .leader-content { padding: clamp(16px, 2.6vh, 32px) clamp(16px, 1.8vw, 30px); gap: clamp(8px, 1.2vh, 14px); }
+.leadership-section .leader-name { font-size: clamp(1.3rem, 1.9vw, 2rem); }
+.leadership-section .leader-quote { font-size: clamp(0.88rem, 1vw, 1.05rem); }
+.leadership-section .leader-bio { font-size: clamp(0.82rem, 0.92vw, 0.98rem); line-height: 1.55; }
+
+/* Location */
+.location-section .radar-centerpiece { height: clamp(240px, 36vh, 440px); }
+.location-section .loc-point-item { padding: clamp(9px, 1.4vh, 16px) clamp(12px, 1.2vw, 18px); }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   13. SCALE-UP: cards + text sized by viewport height so every section
+       fills its screen (no big empty bands). Overrides section 12.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.intro-section, .spaces-section, .amenities-section, .stars-pillar-section,
+.legacy-section, .timeline-section, .leadership-section, .location-section,
+.estimator-section, .inquiry-section {
+  padding: clamp(2.5rem, 6vh, 4.5rem) 0;
+}
+
+.section-header-row { margin-bottom: clamp(18px, 3.4vh, 40px); }
+.section-title { font-size: clamp(2rem, 3.2vw, 3.5rem); }
+.section-header-row .section-desc { font-size: clamp(1rem, 1.1vw, 1.2rem); line-height: 1.6; }
+.editorial-tag { font-size: clamp(0.74rem, 0.82vw, 0.86rem); }
+
+/* Vision */
+.intro-section .editorial-heading { font-size: clamp(1.5rem, 2.3vw, 2.6rem); }
+.intro-section .editorial-img { height: clamp(220px, 34vh, 400px); }
+.intro-section .intro-lead, .intro-section .intro-body, .intro-section .intro-narrative { font-size: clamp(1rem, 1.08vw, 1.2rem); line-height: 1.65; }
+.intro-section .intro-pillars-list { gap: clamp(8px, 1.4vh, 16px); }
+.intro-section .pillar-mini { padding: clamp(12px, 2vh, 22px) clamp(14px, 1.4vw, 24px); }
+.intro-section .pillar-title { font-size: clamp(1.1rem, 1.3vw, 1.4rem); }
+.intro-section .pillar-sub { font-size: clamp(0.88rem, 0.95vw, 1.02rem); }
+
+/* Amenities */
+.amenities-section .amenities-grid { gap: clamp(12px, 1.4vw, 22px); }
+.amenities-section .amenity-card { padding: clamp(20px, 3.6vh, 40px) clamp(16px, 1.6vw, 26px); }
+.amenities-section .amenity-icon { width: clamp(40px, 5.4vh, 58px); height: clamp(40px, 5.4vh, 58px); margin-bottom: clamp(10px, 1.8vh, 20px); }
+.amenities-section .amenity-name { font-size: clamp(1.05rem, 1.25vw, 1.35rem); }
+.amenities-section .amenity-detail { font-size: clamp(0.84rem, 0.92vw, 1rem); line-height: 1.5; }
+
+/* Residences */
+.spaces-section .space-tab-btn { padding: clamp(9px, 1.4vh, 14px) clamp(16px, 1.5vw, 26px); font-size: clamp(0.84rem, 0.92vw, 1rem); }
+.spaces-section .space-photo { min-height: clamp(360px, 60vh, 660px); }
+.spaces-section .space-headline { font-size: clamp(1.8rem, 2.6vw, 2.9rem); }
+.spaces-section .space-lead { font-size: clamp(1rem, 1.1vw, 1.2rem); line-height: 1.6; }
+.spaces-section .space-metrics-grid { gap: clamp(10px, 1.6vh, 18px); margin-bottom: clamp(16px, 2.8vh, 32px); }
+.spaces-section .space-metric-box { padding: clamp(14px, 2.4vh, 28px) clamp(16px, 1.5vw, 26px); }
+.spaces-section .sm-label { font-size: clamp(0.72rem, 0.8vw, 0.86rem); }
+.spaces-section .sm-val { font-size: clamp(1.3rem, 1.8vw, 2rem); }
+.spaces-section .sm-sub { font-size: clamp(0.84rem, 0.92vw, 1rem); }
+.spaces-section .space-cta-row .btn-primary,
+.spaces-section .space-cta-row .btn-ghost,
+.spaces-section .space-cta-row .btn-secondary { padding: clamp(13px, 2vh, 20px) clamp(20px, 2vw, 34px); font-size: clamp(0.82rem, 0.9vw, 0.98rem); }
+
+/* Five Pillars — harmonized luxury sizing */
+#five-stars.stars-pillar-section .pillar-display-card { padding: clamp(20px, 2.5vh, 32px) clamp(20px, 2.5vw, 36px); gap: clamp(20px, 2.5vw, 36px); }
+.stars-pillar-section .pillar-headline { font-size: clamp(1.8rem, 2.5vw, 2.6rem); letter-spacing: -0.015em; line-height: 1.15; }
+.stars-pillar-section .pillar-paragraph { font-size: clamp(0.92rem, 1.02vw, 1.08rem); line-height: 1.68; margin-bottom: clamp(14px, 2vh, 24px); }
+.stars-pillar-section .pillar-feature-bullets { font-size: clamp(0.88rem, 0.96vw, 1.02rem); }
+.stars-pillar-section .pillar-feature-bullets li { padding: clamp(4px, 0.6vh, 8px) 0; }
+#five-stars.stars-pillar-section .pillar-img { height: 100%; }
+
+/* Developer */
+.legacy-section .legacy-main-title { font-size: clamp(2rem, 3vw, 3.3rem); }
+.legacy-section .legacy-subtitle { font-size: clamp(1rem, 1.1vw, 1.2rem); }
+.legacy-section .legacy-brand-quote { padding: clamp(10px, 1.6vh, 18px) clamp(14px, 1.3vw, 22px); }
+.legacy-section .legacy-brand-quote p { font-size: clamp(0.92rem, 1vw, 1.1rem); }
+.legacy-section .legacy-stats-col { gap: clamp(10px, 1.4vw, 18px); }
+.legacy-section .legacy-stat-card { padding: clamp(18px, 3vh, 34px) clamp(16px, 1.5vw, 26px); }
+.legacy-section .stat-big-num { font-size: clamp(1.9rem, 2.7vw, 3rem); }
+.legacy-section .stat-title { font-size: clamp(1rem, 1.1vw, 1.2rem); }
+.legacy-section .stat-desc { font-size: clamp(0.84rem, 0.92vw, 1rem); line-height: 1.5; }
+.legacy-section .landmark-section-heading { font-size: clamp(1.15rem, 1.4vw, 1.6rem); }
+.legacy-section .landmark-img-wrap { height: clamp(160px, 25vh, 290px); }
+.legacy-section .landmark-info { padding: clamp(12px, 1.8vh, 20px) clamp(14px, 1.2vw, 20px); }
+.legacy-section .landmark-name { font-size: clamp(1.05rem, 1.2vw, 1.3rem); }
+.legacy-section .landmark-spec { font-size: clamp(0.84rem, 0.92vw, 1rem); }
+
+/* Timeline */
+.timeline-section .timeline-node { min-width: clamp(210px, 16vw, 290px); }
+.timeline-section .node-year { font-size: clamp(1.5rem, 2vw, 2.3rem); }
+.timeline-section .node-body { min-height: clamp(240px, 38vh, 420px); padding: clamp(16px, 2.4vh, 28px) clamp(14px, 1.2vw, 22px); }
+.timeline-section .node-title { font-size: clamp(1.15rem, 1.4vw, 1.55rem); }
+.timeline-section .node-desc { font-size: clamp(0.9rem, 1vw, 1.08rem); line-height: 1.55; }
+
+/* Leadership */
+.leadership-section .leadership-grid { gap: clamp(16px, 2vw, 32px); }
+.leadership-section .leader-card { grid-template-columns: clamp(170px, 20vw, 320px) minmax(0, 1fr); }
+.leadership-section .leader-image-frame { min-height: clamp(400px, 60vh, 660px); }
+.leadership-section .leader-content { padding: clamp(20px, 3.4vh, 40px) clamp(18px, 2vw, 34px); }
+.leadership-section .leader-name { font-size: clamp(1.7rem, 2.4vw, 2.7rem); }
+.leadership-section .leader-quote { font-size: clamp(1rem, 1.12vw, 1.25rem); }
+.leadership-section .leader-bio { font-size: clamp(0.96rem, 1.06vw, 1.15rem); line-height: 1.65; }
+.leadership-section .leader-footer { gap: 12px; flex-wrap: wrap; align-items: center; }
+.leadership-section .leader-signature { white-space: nowrap; font-size: clamp(1.1rem, 1.3vw, 1.4rem); }
+.leadership-section .social-chip { padding: 7px 14px; font-size: clamp(0.82rem, 0.9vw, 0.96rem); }
+
+/* Location */
+.location-section .radar-card { padding: clamp(18px, 2.6vh, 30px); }
+.location-section .radar-centerpiece { height: clamp(340px, 54vh, 600px); }
+.location-section .location-points-column { gap: clamp(10px, 1.6vh, 18px); }
+.location-section .loc-point-item { padding: clamp(14px, 2.4vh, 28px) clamp(16px, 1.5vw, 26px); }
+.location-section .lp-name { font-size: clamp(1.1rem, 1.28vw, 1.4rem); }
+.location-section .lp-desc { font-size: clamp(0.92rem, 1vw, 1.08rem); line-height: 1.5; }
+.location-section .lp-time { font-size: clamp(0.86rem, 0.95vw, 1rem); }
+
+/* Invest */
+.estimator-section .estimator-calculator-box { padding: clamp(26px, 4.6vh, 56px) clamp(24px, 2.8vw, 52px); gap: clamp(24px, 3vw, 56px); }
+.estimator-section .calc-controls { display: flex; flex-direction: column; justify-content: space-between; }
+.estimator-section .calc-group { margin-bottom: clamp(18px, 3.6vh, 44px); }
+.estimator-section .calc-label { font-size: clamp(1.05rem, 1.2vw, 1.3rem); }
+.estimator-section .calc-val-display { font-size: clamp(1.15rem, 1.4vw, 1.55rem); }
+.estimator-section .calc-min-max { font-size: clamp(0.84rem, 0.92vw, 1rem); }
+.estimator-section .calc-results-panel { padding: clamp(24px, 4vh, 48px) clamp(20px, 2.2vw, 40px); }
+.estimator-section .cr-label { font-size: clamp(0.8rem, 0.9vw, 0.96rem); }
+.estimator-section .cr-amount { font-size: clamp(2.6rem, 3.8vw, 4.2rem); }
+.estimator-section .cr-note { font-size: clamp(0.9rem, 1vw, 1.08rem); }
+.estimator-section .cb-label { font-size: clamp(0.88rem, 0.96vw, 1.04rem); }
+.estimator-section .cb-val { font-size: clamp(1.1rem, 1.3vw, 1.45rem); }
+.estimator-section .calc-donut-svg { width: clamp(130px, 18vh, 210px); height: clamp(130px, 18vh, 210px); }
+.estimator-section .legend-item { font-size: clamp(0.94rem, 1.05vw, 1.12rem); }
+.estimator-section .calc-results-panel .btn-primary { padding: clamp(15px, 2.2vh, 22px) 24px; font-size: clamp(0.9rem, 1vw, 1.05rem); }
+
+/* Contact */
+.inquiry-section .inquiry-left { padding: clamp(32px, 6vh, 72px) clamp(28px, 3vw, 56px); }
+.inquiry-section .inquiry-right { padding: clamp(32px, 6vh, 72px) clamp(28px, 3vw, 56px); }
+.inquiry-section .inquiry-heading { font-size: clamp(2.1rem, 3vw, 3.4rem); }
+.inquiry-section .inquiry-text { font-size: clamp(1rem, 1.1vw, 1.2rem); line-height: 1.65; }
+.inquiry-section .idc-label { font-size: clamp(0.76rem, 0.84vw, 0.9rem); }
+.inquiry-section .idc-val, .inquiry-section .idc-link { font-size: clamp(1.15rem, 1.4vw, 1.55rem); }
+.inquiry-section .inquiry-direct-contacts { gap: clamp(14px, 2.6vh, 30px); }
+.inquiry-section .form-title { font-size: clamp(1.7rem, 2.2vw, 2.4rem); margin-bottom: clamp(16px, 3vh, 34px); }
+.inquiry-section .form-group { margin-bottom: clamp(12px, 2.2vh, 26px); }
+.inquiry-section .form-label { font-size: clamp(0.9rem, 0.98vw, 1.05rem); }
+.inquiry-section .form-input { padding: clamp(14px, 2.2vh, 22px) 18px; font-size: clamp(0.98rem, 1.06vw, 1.14rem); }
+.inquiry-section .radio-option { padding: clamp(16px, 2.8vh, 30px) clamp(14px, 1.4vw, 24px); font-size: clamp(0.98rem, 1.06vw, 1.14rem); }
+.inquiry-section .inquiry-form .btn-primary { padding: clamp(16px, 2.6vh, 26px) 24px; font-size: clamp(0.94rem, 1.04vw, 1.1rem); }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   RESPONSIVE: tablet / mobile overrides
+   Below 992 px the sections revert to auto height (already done in style.css)
+   so we just need to tighten a few things.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 992px) {
+  .hero-section { min-height: 100svh; }
+
+  /* Revert the fixed-height trick on tablets; sections flow naturally */
+  .intro-section,
+  .spaces-section,
+  .amenities-section,
+  .stars-pillar-section,
+  .legacy-section,
+  .timeline-section,
+  .leadership-section,
+  .location-section,
+  .estimator-section,
+  .inquiry-section {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    overflow: visible;
+    padding: clamp(32px, 5vh, 64px) 0;
+  }
+
+  .spaces-section .space-display-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amenities-section .amenities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .legacy-section .landmark-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .legacy-section .stat-desc {
+    display: block;
+  }
+
+  .leadership-section .leadership-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .spaces-section .space-photo,
+  .stars-pillar-section .pillar-img,
+  .leadership-section .leader-image-frame,
+  .location-section .radar-centerpiece { min-height: 0; height: clamp(220px, 40vh, 360px); }
+  .timeline-section .node-body { min-height: 0; }
+}
+
+@media (max-width: 600px) {
+  .spaces-section .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .amenities-section .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legacy-section .landmark-grid {
+    grid-template-columns: 1fr;
+  }
+}

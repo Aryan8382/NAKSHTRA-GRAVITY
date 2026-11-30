@@ -1,0 +1,191 @@
+/* ==========================================================================
+   COMPACT FIXES  (load LAST)
+   1. Wider content  -> no big empty space on left/right
+   2. Non-hero sections no longer forced to full-screen height
+   3. THE PHILOSOPHY: no empty gap under the image card
+   4. Orbit always revolves (even if OS "reduce motion" is ON)
+   Hero section is NOT touched.
+   ========================================================================== */
+
+/* ---------- 1. WIDER CONTAINER ---------- */
+:root { --container-max: 1680px; }
+.header-inner,
+.section-container,
+.hero-container {
+  max-width: min(1680px, 100%);
+}
+.section-container {
+  padding-left: clamp(20px, 3vw, 72px);
+  padding-right: clamp(20px, 3vw, 72px);
+}
+.header-inner { padding-left: clamp(20px, 3vw, 72px); padding-right: clamp(20px, 3vw, 72px); }
+
+/* ---------- 2. SHORTER SECTIONS (hero excluded) ---------- */
+.intro-section,
+.amenities-section,
+.spaces-section,
+.stars-pillar-section,
+.legacy-section,
+.timeline-section,
+.leadership-section,
+.location-section,
+.estimator-section {
+  min-height: 0 !important;
+  height: auto;
+  padding-top: clamp(2rem, 4.5vh, 3.5rem);
+  padding-bottom: clamp(2rem, 4.5vh, 3.5rem);
+  justify-content: flex-start;
+}
+.inquiry-section {
+  min-height: 0 !important;
+  padding-top: clamp(2rem, 4.5vh, 3.5rem);
+  padding-bottom: clamp(2rem, 4.5vh, 3.5rem);
+}
+.section-header-row { margin-bottom: clamp(14px, 2.4vh, 28px); }
+
+/* tall image blocks -> a bit shorter */
+.spaces-section .space-photo { min-height: clamp(260px, 42vh, 460px); }
+.leadership-section .leader-image-frame { min-height: clamp(300px, 46vh, 480px); }
+.timeline-section .node-body { min-height: clamp(200px, 30vh, 340px); }
+
+/* ---------- 3. THE PHILOSOPHY: image card fills the column ---------- */
+.intro-section .intro-grid { align-items: stretch; }
+.intro-section .intro-gallery { display: flex; }
+.intro-section .editorial-card-frame {
+  display: flex; flex-direction: column; width: 100%; height: 100%;
+}
+.intro-section .editorial-img {
+  flex: 1 1 auto; min-height: 260px; height: auto; width: 100%; object-fit: cover;
+}
+.intro-section .editorial-card-info { flex: none; }
+.intro-section .pillar-mini { padding: clamp(10px, 1.6vh, 18px) clamp(12px, 1.2vw, 20px); }
+.intro-section .intro-pillars-list { gap: clamp(8px, 1.2vh, 14px); }
+
+/* ---------- 4. ORBIT: visibly revolving ---------- */
+.orb-ring      { animation: orbSpin var(--t) linear infinite !important; animation-delay: var(--d) !important; }
+.orb-node-inner{ animation: orbSpin var(--t) linear infinite reverse !important; animation-delay: var(--d) !important; }
+/* faster than before (was 90-190s) so movement is clearly visible */
+.orb-ring[data-loc="metro"] { --t: 24s; }
+.orb-ring[data-loc="tcs"]   { --t: 32s; }
+.orb-ring[data-loc="info"]  { --t: 40s; }
+.orb-ring[data-loc="gift"]  { --t: 50s; }
+.orb-ring[data-loc="air"]   { --t: 60s; }
+/* spread starting angles so tags don't overlap */
+.orb-ring[data-loc="metro"] { --d: -3s; }
+.orb-ring[data-loc="tcs"]   { --d: -22s; }
+.orb-ring[data-loc="info"]  { --d: -11s; }
+.orb-ring[data-loc="gift"]  { --d: -34s; }
+.orb-ring[data-loc="air"]   { --d: -48s; }
+.orb-stage { width: min(100%, 640px); }
+.orb-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+
+@media (max-width: 960px) {
+  .orb-layout { grid-template-columns: 1fr; }
+}
+
+/* keep hover-pause working (the !important above would otherwise override it) */
+.orb-stage:hover .orb-ring,
+.orb-stage:hover .orb-node-inner { animation-play-state: paused !important; }
+
+/* ==========================================================================
+   5. HERO: text / cards / buttons centered (hero height unchanged)
+   ========================================================================== */
+.hero-section .hero-grid { grid-template-columns: 1fr; justify-items: center; }
+.hero-section .hero-info {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; width: 100%; max-width: 860px; margin: 0 auto;
+}
+.hero-section .hero-tagline-wrap { display: flex; justify-content: center; }
+.hero-section .hero-statement { margin-left: auto; margin-right: auto; max-width: 62ch; }
+.hero-section .hero-spec-cards { justify-content: center; }
+.hero-section .hero-actions { justify-content: center; }
+
+/* top meta bar + bottom stats strip centered */
+.hero-section .hero-meta-bar { justify-content: center; }
+.hero-section .hero-bottom-bar { position: relative; justify-content: center; }
+.hero-section .hero-highlights-strip { justify-content: center; }
+.hero-section .scroll-discover { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* even dark overlay so centered text stays readable (was darker only on the left) */
+.hero-visual .hero-image-overlay {
+  background:
+    linear-gradient(to top, rgba(16,14,11,.75), transparent 40%),
+    radial-gradient(ellipse at center, rgba(16,14,11,.62) 0%, rgba(16,14,11,.42) 100%);
+}
+
+@media (max-width: 900px) {
+  .hero-section .scroll-discover { display: none; }
+}
+.hero-section .hero-spec-cards { width: 100%; margin-left: auto; margin-right: auto; justify-items: stretch; }
+.hero-section .spec-card { text-align: center; align-items: center; }
+.hero-section .spec-value-group, .hero-section .spec-badges { justify-content: center; }
+
+/* ==========================================================================
+   6. HERO: bigger + highlighted text, no empty band at the bottom
+   ========================================================================== */
+/* content now fills the full hero height (stats strip sits at the bottom edge) */
+.hero-section .hero-container { flex: 1 1 auto; }
+.hero-section .hero-grid {
+  flex: 1 1 auto; margin-bottom: 0; align-content: center;
+}
+.hero-section { padding-bottom: clamp(10px, 2vh, 24px); }
+
+/* stronger overlay so text pops */
+.hero-visual .hero-image-overlay {
+  background:
+    linear-gradient(to top, rgba(12,10,8,.85) 0%, rgba(12,10,8,.25) 38%, transparent 60%),
+    radial-gradient(ellipse at center, rgba(12,10,8,.72) 0%, rgba(12,10,8,.5) 100%);
+}
+
+/* bigger type */
+.hero-section .hero-title-main {
+  font-size: clamp(4.2rem, 8.4vw, 9rem); line-height: .92;
+  text-shadow: 0 4px 30px rgba(0,0,0,.55);
+}
+.hero-section .hero-title-sub {
+  font-size: clamp(1.9rem, 3.4vw, 3.6rem); color: #f0dcae;
+  text-shadow: 0 2px 20px rgba(0,0,0,.6);
+}
+.hero-section .editorial-tag {
+  font-size: clamp(.85rem, 1vw, 1.05rem); color: #f0dcae; font-weight: 700;
+  text-shadow: 0 1px 10px rgba(0,0,0,.7);
+}
+.hero-section .hero-statement {
+  font-size: clamp(1.1rem, 1.4vw, 1.5rem); line-height: 1.6; font-weight: 500;
+  max-width: 58ch; color: #fff;
+  text-shadow: 0 2px 14px rgba(0,0,0,.8);
+}
+.hero-section .meta-val { font-size: clamp(.95rem, 1.1vw, 1.15rem); font-weight: 700; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+.hero-section .meta-label { font-size: clamp(.72rem, .82vw, .86rem); color: #f0dcae; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+
+/* spec cards: darker glass + bigger numbers */
+.hero-section .hero-spec-cards { gap: 18px; max-width: 680px; }
+.hero-section .spec-card {
+  background: rgba(14,12,9,.62); border: 1px solid rgba(240,220,174,.45);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: clamp(14px, 2vh, 22px) clamp(16px, 1.6vw, 26px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.hero-section .spec-number { font-size: clamp(2rem, 2.8vw, 3rem); }
+.hero-section .spec-currency { font-size: clamp(1.4rem, 2vw, 2.2rem); }
+.hero-section .spec-label { font-size: clamp(.78rem, .9vw, .95rem); color: #f0dcae; font-weight: 700; }
+.hero-section .spec-unit { font-size: clamp(1rem, 1.2vw, 1.3rem); color: #fff; }
+.hero-section .spec-note { font-size: clamp(.9rem, 1vw, 1.05rem); color: #fff; }
+.hero-section .spec-badge { font-size: clamp(.8rem, .9vw, .95rem); background: rgba(240,220,174,.22); }
+
+/* buttons */
+.hero-section .hero-actions { gap: 16px; margin-top: clamp(4px, 1vh, 12px); }
+.hero-section .btn-primary,
+.hero-section .btn-ghost {
+  font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 700;
+  padding: clamp(13px, 1.8vh, 18px) clamp(26px, 2.4vw, 40px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+.hero-section .btn-primary { background: #d2b277; border-color: #d2b277; }
+.hero-section .btn-ghost { background: rgba(14,12,9,.45); border-color: #fff; }
+
+/* bottom stats strip */
+.hero-section .strip-num { font-size: clamp(1.6rem, 2.2vw, 2.4rem); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+.hero-section .strip-text { font-size: clamp(.9rem, 1vw, 1.05rem); color: #fff; font-weight: 500; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+.hero-section .scroll-discover { font-size: clamp(.78rem, .88vw, .92rem); color: #fff; }
+.hero-section .hero-bottom-bar { padding-top: clamp(10px, 1.6vh, 20px); }

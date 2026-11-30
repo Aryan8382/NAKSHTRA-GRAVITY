@@ -1,0 +1,70 @@
+/* Prism Carousel: a coverflow that sweeps color into each new image.
+   Vanilla port for the "A walk through Gravity" section. Full-bleed, no framed box. */
+.film.prism {
+  position: relative;
+  height: calc(100svh - var(--nav-h, 84px));
+  min-height: 560px;
+  background: #1d1b18;
+  color: #faf8f5;
+  overflow: hidden;
+  isolation: isolate;
+}
+.film.prism::before {            /* warm ambient glow behind the active photo */
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 50% at 50% 46%, rgba(207,184,142,.12), transparent 70%);
+}
+.film.prism .film-head {
+  position: absolute; top: clamp(1.2rem, 3vh, 2.4rem); left: 0; right: 0;
+  z-index: 3; text-align: center; padding: 0 16px; margin: 0; pointer-events: none;
+}
+.film.prism .film-head h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 500;
+  font-size: clamp(1.5rem, 2.8vw, 2.6rem); margin: 0; line-height: 1.1;
+}
+
+/* ---- track + items ---- */
+.prism-track {
+  position: absolute; left: 0; right: 0;
+  top: 5rem; bottom: 7.4rem;
+  z-index: 1; cursor: grab; outline: none;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.prism-track.is-dragging { cursor: grabbing; }
+.prism-track:focus-visible { outline: 1px dashed rgba(207,184,142,.6); outline-offset: -6px; }
+.prism-item {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  overflow: hidden; background: #14120f;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  will-change: transform, width, height, opacity;
+  backface-visibility: hidden;
+}
+.prism-item img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block; pointer-events: none;
+}
+.prism-item .pi-gray { filter: grayscale(1) contrast(1.05) brightness(var(--bri, .8)); }
+.prism-item .pi-band {
+  position: absolute; top: 0; bottom: 0; width: 38%; left: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, #ff5f8f 18%, #ffb86b 34%, #8cf5a8 50%, #5bc0ff 66%, #a98bff 82%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* ---- caption + controls ---- */
+.prism-cap {
+  position: absolute; left: 0; right: 0; bottom: 1rem;
+  z-index: 3; text-align: center; padding: 0 24px; pointer-events: none;
+}
+.prism-cap h3, .prism-cap p { transition: opacity .25s ease, transform .25s ease; }
+.prism-cap.is-swapping h3, .prism-cap.is-swapping p { opacity: 0; transform: translateY(6px); }
+.prism-cap h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(1.4rem, 2.4vw, 2.2rem); margin: 0; line-height: 1.1; }
+.prism-cap p { margin: 6px auto 0; font-size: clamp(0.8rem, 0.95vw, 0.95rem); opacity: .8; max-width: 52ch; }
+.prism-cap .film-count { display: block; margin-bottom: 6px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 1.3vw, 1.25rem); letter-spacing: .12em; color: #cfb88e; white-space: nowrap; }
+.prism-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .prism-track { top: 4.6rem; bottom: 6.6rem; }
+  .prism-cap p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .prism-cap h3, .prism-cap p { transition: none; } }

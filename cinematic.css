@@ -1,0 +1,338 @@
+/* Cinematic scroll effects (Scout-Motors-inspired): hero parallax + mist */
+.hero-section { position: relative; overflow-x: clip; }
+.hero-container { position: relative; z-index: 1; }
+.hero-mist { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.hero-mist i { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform; translate: 0 var(--my, 0px); }
+.hero-mist i:nth-child(1) { width: 52vw; height: 22vw; left: -10vw; top: 8%; background: rgba(255,255,255,.75); }
+.hero-mist i:nth-child(2) { width: 40vw; height: 18vw; right: -8vw; top: 38%; background: rgba(234,242,246,.9); }
+.hero-mist i:nth-child(3) { width: 30vw; height: 14vw; left: 30vw; bottom: 4%; background: rgba(183,154,103,.14); }
+.hero-img { translate: 0 var(--py, 0px); will-change: translate; }
+
+/* ===== Full-bleed cinematic hero ===== */
+.hero-mist { display: none; }
+.hero-section {
+  min-height: calc(100svh - var(--nav-h, 84px));
+  background: #14120f;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--nav-h, 84px) + clamp(6px, 1.2vh, 16px));
+  padding-bottom: clamp(8px, 1.2vh, 18px);
+}
+.hero-container {
+  position: static;
+  z-index: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.hero-grid { position: static; }
+.hero-meta-bar, .hero-info, .hero-bottom-bar { position: relative; z-index: 2; }
+.hero-visual { position: absolute; inset: 0; z-index: 0; width: 100%; max-width: none; margin: 0; }
+.hero-visual .hero-image-frame { position: absolute; inset: 0; border: 0; border-radius: 0; box-shadow: none; }
+.hero-visual .hero-img { height: 118%; width: 100%; object-fit: cover; margin-top: -4%; }
+.hero-visual .hero-image-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,14,11,.82) 0%, rgba(16,14,11,.45) 55%, rgba(16,14,11,.2) 100%), linear-gradient(to top, rgba(16,14,11,.75), transparent 40%); opacity: 1; }
+.hero-caption-card { display: none; }
+.hero-section .hero-title-main { color: #fff; font-size: clamp(3rem, 6.2vw, 6.5rem); line-height: .9; }
+.hero-section .hero-title-sub { color: #e4cfa3; font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
+.hero-section .hero-statement {
+  color: #fff;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.5;
+  margin: clamp(6px, 1vh, 14px) 0;
+  max-width: 50ch;
+}
+.hero-section .meta-val, .hero-section .strip-num, .hero-section .spec-number, .hero-section .spec-currency { color: #fff; }
+.hero-section .meta-label, .hero-section .spec-label, .hero-section .spec-unit, .hero-section .spec-note, .hero-section .strip-text, .hero-section .scroll-discover { color: rgba(255,255,255,.72); }
+.hero-section .editorial-tag { color: #e4cfa3; font-size: clamp(0.68rem, 0.78vw, 0.75rem); margin-bottom: clamp(4px, 0.8vh, 8px); }
+.hero-section .hero-meta-bar {
+  border-bottom-color: rgba(255,255,255,.18);
+  padding-bottom: clamp(6px, 1vh, 14px);
+  margin-bottom: clamp(8px, 1.2vh, 16px);
+  gap: clamp(12px, 2vw, 28px);
+}
+.hero-section .hero-meta-divider, .hero-section .strip-divider { background: rgba(255,255,255,.22); }
+.hero-section .hero-spec-cards {
+  gap: 12px;
+  margin-bottom: clamp(8px, 1.2vh, 16px);
+}
+.hero-section .spec-card {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: clamp(6px, 1vh, 12px) clamp(10px, 1.2vw, 16px);
+}
+.hero-section .spec-number { font-size: clamp(1.3rem, 1.8vw, 1.8rem); }
+.hero-section .spec-badge { background: rgba(255,255,255,.14); color: #fff; }
+.hero-section .hero-actions { gap: 12px; }
+.hero-section .btn-primary { background: #b79a67; border-color: #b79a67; color: #14120f; padding: clamp(8px, 1.2vh, 12px) clamp(16px, 1.6vw, 24px); font-size: 0.82rem; }
+.hero-section .btn-ghost { color: #fff; border-color: rgba(255,255,255,.55); background: transparent; padding: clamp(8px, 1.2vh, 12px) clamp(16px, 1.6vw, 24px); font-size: 0.82rem; }
+.hero-section .hero-bottom-bar {
+  margin-top: clamp(8px, 1.2vh, 16px);
+  padding-top: clamp(8px, 1vh, 14px);
+}
+.hero-section .strip-num { font-size: clamp(1.2rem, 1.6vw, 1.5rem); }
+.hero-section .strip-text { font-size: clamp(0.72rem, 0.78vw, 0.8rem); }
+.hero-section .scroll-mouse { border-color: rgba(255,255,255,.6); }
+.hero-section .scroll-wheel { background: #fff; }
+
+/* ===== Full-width photo band (parallax) ===== */
+.photo-band { position: relative; height: 80vh; overflow: hidden; background: #14120f; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+.photo-band img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; translate: 0 var(--bp, 0px); }
+.photo-band::before { content: ""; position: absolute; inset: 0; background: rgba(16,14,11,.5); z-index: 1; }
+.photo-band blockquote { position: relative; z-index: 2; margin: 0; padding: 0 24px; max-width: 18ch; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.4rem, 6.5vw, 5.8rem); line-height: 1.05; }
+.photo-band blockquote small { display: block; margin-top: 22px; font: 400 1rem 'Plus Jakarta Sans', sans-serif; letter-spacing: .04em; opacity: .85; }
+
+/* ===== Dark amenities ===== */
+.amenities-section { background: #1d1b18; }
+.amenities-section .section-title, .amenities-section .amenity-name { color: #faf8f5; }
+.amenities-section .section-desc, .amenities-section .amenity-detail { color: rgba(250,248,245,.7); }
+.amenities-section .amenity-number { color: rgba(250,248,245,.45); }
+.amenities-section .amenity-card { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); box-shadow: none; }
+.amenities-section .amenity-icon { background: rgba(183,154,103,.18); color: #e4cfa3; }
+@media (max-width: 700px) { .hero-section .hero-title-main { font-size: 4.2rem; } .photo-band { height: 60vh; } }
+
+
+/* ===== Era-style stacked "three reasons" cards ===== */
+.reasons { position: relative; background: #14120f; }
+.reasons-title { position: relative; z-index: 1; text-align: center; color: #faf8f5; padding: clamp(32px, 5vh, 64px) 20px clamp(16px, 2.5vh, 32px); font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2rem, 4.6vw, 4rem); margin: 0; }
+.reason { position: sticky; top: var(--nav-h, 84px); height: calc(100svh - var(--nav-h, 84px)); overflow: hidden; display: flex; align-items: flex-end; color: #fff; }
+.reason:nth-of-type(1) { z-index: 1; } .reason:nth-of-type(2) { z-index: 2; } .reason:nth-of-type(3) { z-index: 3; }
+.reason img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reason::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(16,14,11,.85) 5%, rgba(16,14,11,.15) 60%); }
+.reason-body { position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--section-pad-x, 40px) 9vh; display: grid; grid-template-columns: auto 1fr; gap: 6vw; align-items: end; }
+.reason-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 12vw, 10rem); line-height: .8; color: #e4cfa3; }
+.reason h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2rem, 4.4vw, 3.8rem); margin: 0 0 14px; line-height: 1.05; }
+.reason p { margin: 0; max-width: 52ch; font-size: 1.05rem; line-height: 1.6; opacity: .9; }
+@media (max-width: 700px) { .reason-body { grid-template-columns: 1fr; gap: 12px; } .reason-num { font-size: 4rem; } }
+
+
+/* ==========================================================================
+   CINEMATIC WHITE GATE OPENING EFFECT & HERO REVEAL
+   ========================================================================== */
+
+/* Prevent scroll & flash while loading */
+html.gate-active,
+body.gate-active {
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+.gate-intro {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 999999;
+  pointer-events: auto;
+  overflow: hidden;
+  user-select: none;
+  background: transparent;
+}
+
+/* Two large white gate panels meeting in the exact center */
+.gate-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  height: 100dvh;
+  background-color: #ffffff;
+  will-change: transform;
+  z-index: 1;
+}
+
+/* Left panel covers left 50% + 1.5px overlap to eliminate any hairline sub-pixel seam */
+.gate-panel-left {
+  left: 0;
+  width: calc(50% + 1.5px);
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1200ms cubic-bezier(0.77, 0, 0.175, 1), box-shadow 300ms ease;
+  box-shadow: none;
+}
+
+/* Right panel covers right 50% + 1.5px overlap */
+.gate-panel-right {
+  right: 0;
+  width: calc(50% + 1.5px);
+  transform-origin: right center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1200ms cubic-bezier(0.77, 0, 0.175, 1), box-shadow 300ms ease;
+  box-shadow: none;
+}
+
+/* When opening: gates slide outwards in perfect synchronization with architectural edge shadow */
+.gate-intro.is-opening .gate-panel-left {
+  transform: translate3d(-100.5%, 0, 0);
+  box-shadow: 18px 0 45px rgba(0, 0, 0, 0.12);
+}
+
+.gate-intro.is-opening .gate-panel-right {
+  transform: translate3d(100.5%, 0, 0);
+  box-shadow: -18px 0 45px rgba(0, 0, 0, 0.12);
+}
+
+/* Center Stage for Logo */
+.gate-center-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gate-logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Phase 1: Logo visible state */
+.gate-intro.is-logo-visible .gate-logo-wrapper {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Phase 2: Smooth Logo Fade-out state */
+.gate-intro.is-logo-fading .gate-logo-wrapper {
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gate-brand-logo {
+  width: clamp(170px, 24vw, 290px);
+  height: auto;
+  max-width: 85vw;
+  display: block;
+  object-fit: contain;
+}
+
+/* ===== Phase 4: Cinematic Website Reveal ===== */
+
+.hero-visual .hero-image-frame {
+  overflow: hidden;
+}
+
+.hero-img {
+  transform: scale(var(--hero-scale, 1.05));
+  filter: brightness(var(--hero-brightness, 0.94));
+  opacity: var(--hero-opacity, 0.88);
+  transition: transform 1500ms cubic-bezier(0.25, 1, 0.5, 1),
+              filter 1300ms cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 1100ms ease;
+  will-change: transform, translate, filter, opacity;
+}
+
+body.hero-revealed .hero-img {
+  --hero-scale: 1;
+  --hero-brightness: 1;
+  --hero-opacity: 1;
+}
+
+/* Header entrance */
+.header {
+  transition: background-color var(--transition-fast),
+              height var(--transition-fast),
+              box-shadow var(--transition-fast),
+              opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.gate-active .header {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+body.hero-revealed .header {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Hero text stagger elements */
+body.gate-active #hero .hero-meta-bar,
+body.gate-active #hero .hero-tagline-wrap,
+body.gate-active #hero .hero-heading,
+body.gate-active #hero .hero-statement,
+body.gate-active #hero .hero-spec-cards,
+body.gate-active #hero .hero-actions,
+body.gate-active #hero .hero-bottom-bar {
+  opacity: 0;
+  transform: translateY(22px);
+  pointer-events: none;
+}
+
+#hero .hero-meta-bar,
+#hero .hero-tagline-wrap,
+#hero .hero-heading,
+#hero .hero-statement,
+#hero .hero-spec-cards,
+#hero .hero-actions,
+#hero .hero-bottom-bar {
+  transition: opacity 800ms cubic-bezier(0.25, 1, 0.5, 1),
+              transform 800ms cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: opacity, transform;
+}
+
+body.hero-revealed #hero .hero-meta-bar {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 140ms;
+  pointer-events: auto;
+}
+
+body.hero-revealed #hero .hero-tagline-wrap {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 250ms;
+  pointer-events: auto;
+}
+
+body.hero-revealed #hero .hero-heading {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 370ms;
+  pointer-events: auto;
+}
+
+body.hero-revealed #hero .hero-statement {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 490ms;
+  pointer-events: auto;
+}
+
+body.hero-revealed #hero .hero-spec-cards {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 610ms;
+  pointer-events: auto;
+}
+
+body.hero-revealed #hero .hero-actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 730ms;
+  pointer-events: auto;
+}
+
+body.hero-revealed #hero .hero-bottom-bar {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 850ms;
+  pointer-events: auto;
+}

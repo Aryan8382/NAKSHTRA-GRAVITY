@@ -1,0 +1,606 @@
+/* ==========================================================================
+   FOLLOW-THE-SUN: 1:1 COLOR-MATCHED CELESTIAL HORIZON
+   Strictly matched to the React Bits Pro Features 17 reference palette:
+   Neutral graphite inactive titles, subdued bronze timestamps,
+   deep violet atmospheric rim, and horizontal planetary dawn crest.
+   ========================================================================== */
+
+.fts-section {
+  position: relative;
+  scroll-margin-top: calc(var(--nav-h, 84px) + 20px);
+  /* Deep cosmic midnight blue perfectly color-matched to earth-highres.jpg (#001031) */
+  background: #000c24;
+  color: #ffffff;
+  padding: 0;
+  width: 100%;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Full Screen Celestial Section (Seamless cosmic continuum)
+   -------------------------------------------------------------------------- */
+.fts-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  /* Seamless midnight space gradient matched 1:1 to Earth photo (#001031) */
+  background: radial-gradient(ellipse 130% 90% at 50% 80%, #00153f 0%, #000f2e 35%, #000a20 65%, #000615 100%);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(52px, 6.5vh, 84px) 0 0;
+  overflow: hidden;
+}
+
+/* Cosmic Starfield & Celestial Constellations */
+.fts-constellations-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.fts-constellations-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(340px, 45vh, 460px);
+  pointer-events: none;
+}
+
+/* Constellation Geometric Lines */
+.const-line {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 0.85px;
+  stroke-dasharray: 4 2.5;
+  transition: all 0.35s ease;
+}
+
+.const-belt {
+  stroke: rgba(255, 235, 190, 0.5);
+  stroke-width: 1px;
+  stroke-dasharray: none;
+}
+
+.const-pointer {
+  stroke: rgba(183, 154, 103, 0.4);
+  stroke-width: 0.75px;
+}
+
+/* Star Nodes - Completely static and steady */
+.const-star {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.85));
+  transition: none;
+}
+
+.star-gold {
+  filter: drop-shadow(0 0 6px rgba(245, 142, 51, 0.85));
+}
+
+.star-polaris {
+  filter: drop-shadow(0 0 8px rgba(255, 235, 190, 0.95)) drop-shadow(0 0 16px rgba(245, 142, 51, 0.6));
+}
+
+/* Constellation Typography Labels */
+.const-label {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  fill: rgba(255, 255, 255, 0.45);
+  text-anchor: middle;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+.const-sub-label {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  fill: #f59e0b;
+  dominant-baseline: middle;
+}
+
+/* Cosmic Stars: Completely static & stationary, zero movement or scaling */
+.twinkle-1,
+.twinkle-2,
+.twinkle-3 {
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.95;
+}
+
+/* Cosmic Starfield Background Dust */
+.fts-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.75) 100%, transparent),
+    radial-gradient(1px 1px at 25% 12%, rgba(255, 255, 255, 0.45) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 42% 28%, rgba(255, 255, 255, 0.65) 100%, transparent),
+    radial-gradient(1px 1px at 60% 16%, rgba(255, 255, 255, 0.5) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 75% 26%, rgba(255, 255, 255, 0.7) 100%, transparent),
+    radial-gradient(1px 1px at 88% 14%, rgba(255, 255, 255, 0.55) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 15% 58%, rgba(255, 255, 255, 0.6) 100%, transparent),
+    radial-gradient(1px 1px at 32% 48%, rgba(255, 255, 255, 0.4) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 55% 64%, rgba(255, 255, 255, 0.65) 100%, transparent),
+    radial-gradient(1px 1px at 80% 54%, rgba(255, 255, 255, 0.45) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 68%, rgba(255, 255, 255, 0.55) 100%, transparent);
+  background-size: 500px 360px;
+  opacity: 0.65;
+}
+
+/* Ambient Atmospheric Uplight (Diffuses dawn and blue glow upward behind content) */
+.fts-ambient-uplight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  /* Ambient atmospheric light radiating up behind the text content */
+  background:
+    radial-gradient(ellipse 95% 55% at 50% 55%, rgba(56, 189, 248, 0.16) 0%, rgba(99, 102, 241, 0.11) 32%, transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 58%, rgba(245, 142, 51, 0.17) 0%, rgba(217, 119, 6, 0.08) 35%, transparent 65%),
+    radial-gradient(circle 340px at 50% 52%, rgba(255, 237, 213, 0.1) 0%, transparent 65%);
+  filter: blur(36px);
+  mix-blend-mode: screen;
+}
+
+/* --------------------------------------------------------------------------
+   Top Header (Centered Container)
+   -------------------------------------------------------------------------- */
+.fts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+  max-width: 1380px;
+  margin: 0 auto clamp(40px, 5.5vh, 68px);
+  padding: 0 clamp(24px, 4vw, 64px);
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+.fts-header-left {
+  max-width: 580px;
+}
+
+.fts-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.fts-header-right {
+  max-width: 320px;
+  padding-top: 6px;
+}
+
+.fts-desc {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: clamp(0.9rem, 1vw, 1.02rem);
+  line-height: 1.52;
+  color: #9fa3ad; /* Neutral light slate/gray matching reference */
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   The 3 Columns (Centered Container)
+   -------------------------------------------------------------------------- */
+.fts-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 3.5vw, 44px);
+  max-width: 1380px;
+  margin: 0 auto clamp(14px, 2vh, 26px);
+  padding: 0 clamp(24px, 4vw, 64px);
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.fts-col {
+  position: relative;
+  cursor: pointer;
+  padding: 6px 12px 14px;
+  border-radius: 12px;
+  background: transparent;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  text-align: center;
+}
+
+/* Timestamp (Inactive: dark subdued bronze-brown #a8622f, exactly like 09:00 AEST / 09:00 GMT) */
+.fts-col-time {
+  display: block;
+  font-family: 'Space Grotesk', monospace;
+  font-size: clamp(0.78rem, 0.88vw, 0.86rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a8622f;
+  margin-bottom: 12px;
+  transition: all 0.35s ease;
+}
+
+/* Title (Inactive: WARM GRAPHITE CHARCOAL #474b54 - NO BLUE/CYAN TINT!) */
+.fts-col-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.3rem, 3.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #474b54; /* 1:1 match with Sydney & London in reference image */
+  margin: 0 0 14px;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Description paragraph (Inactive: dark neutral slate #5c606b) */
+.fts-col-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.88rem, 0.96vw, 0.96rem);
+  line-height: 1.5;
+  color: #5c606b;
+  margin: 0 auto;
+  max-width: 32ch;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   ACTIVE STATE (1:1 with "New York" in reference)
+   -------------------------------------------------------------------------- */
+.fts-col.is-active .fts-col-time {
+  color: #f58e33; /* Warm luminous amber/orange */
+  font-weight: 600;
+  text-shadow: 0 0 14px rgba(245, 142, 51, 0.7);
+}
+
+.fts-col.is-active .fts-col-title {
+  color: #ffffff; /* Stark brilliant white */
+  text-shadow: 0 4px 28px rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.fts-col.is-active .fts-col-desc {
+  color: #d1d5db; /* Light clean silver */
+}
+
+/* Hover effect on inactive */
+.fts-col:not(.is-active):hover .fts-col-title {
+  color: #6b7280;
+}
+.fts-col:not(.is-active):hover .fts-col-desc {
+  color: #828794;
+}
+.fts-col:not(.is-active):hover .fts-col-time {
+  color: #c2732d;
+}
+
+/* --------------------------------------------------------------------------
+   Real Curved Earth Planetary Horizon & Atmospheric Limb
+   -------------------------------------------------------------------------- */
+.fts-planet-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 36vh, 440px);
+  margin-top: clamp(-60px, -6vh, -30px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Real Curved Earth Container & Image */
+.fts-earth-horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fts-earth-img {
+  position: absolute;
+  top: clamp(-70px, -5vw, -10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  min-width: 1280px;
+  max-width: 2560px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: contrast(1.12) brightness(1.05) saturate(1.18);
+  /* Ultra-soft linear feathering: starts from 0% opacity so there is ZERO sudden cut */
+  -webkit-mask-image: linear-gradient(to bottom, 
+    transparent 0%, 
+    rgba(0, 0, 0, 0.05) 12%, 
+    rgba(0, 0, 0, 0.3) 25%, 
+    rgba(0, 0, 0, 0.8) 42%, 
+    black 60%, 
+    black 88%, 
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, 
+    transparent 0%, 
+    rgba(0, 0, 0, 0.05) 12%, 
+    rgba(0, 0, 0, 0.3) 25%, 
+    rgba(0, 0, 0, 0.8) 42%, 
+    black 60%, 
+    black 88%, 
+    transparent 100%
+  );
+}
+
+/* Atmospheric glow accentuating the real Earth curvature */
+.fts-earth-rim-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 45% at 50% 32%, 
+    rgba(56, 189, 248, 0.22) 0%, 
+    rgba(99, 102, 241, 0.16) 35%, 
+    rgba(168, 85, 247, 0.09) 60%, 
+    transparent 80%
+  );
+  filter: blur(20px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Deep atmospheric ambient bloom */
+.fts-atmosphere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 95% 70% at 50% 34%, 
+    rgba(99, 102, 241, 0.18) 0%, 
+    rgba(147, 51, 234, 0.12) 40%, 
+    transparent 78%
+  );
+  filter: blur(32px);
+  z-index: 1;
+}
+
+/* Subtle atmospheric fringe along the horizon */
+.fts-atmosphere-limb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18%;
+  height: 120px;
+  background: radial-gradient(ellipse 95% 40% at 50% 50%, 
+    rgba(56, 189, 248, 0.28) 0%, 
+    rgba(129, 140, 248, 0.2) 45%, 
+    transparent 85%
+  );
+  filter: blur(16px);
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+/* Bottom Base Vignette to blend into next section */
+.fts-bottom-vignette {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 6, 18, 0.95) 100%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Dynamic warm illuminated land surface beneath the active sunrise */
+.fts-planet-surface-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+  /* Driven smoothly on 60fps/120fps RAF along the Earth curve */
+  transition: none;
+}
+
+.fts-surface-warmth {
+  position: absolute;
+  top: 1px;
+  left: -125px;
+  width: 250px;
+  height: 75px;
+  background: radial-gradient(ellipse at 50% 0%, 
+    rgba(163, 76, 29, 0.45) 0%, 
+    rgba(92, 38, 14, 0.3) 35%, 
+    rgba(40, 18, 8, 0.15) 65%, 
+    transparent 100%
+  );
+  filter: blur(10px);
+  mix-blend-mode: screen;
+}
+
+/* --------------------------------------------------------------------------
+   The Dynamic Follow-the-Sun Dawn Crest & Lens Flare
+   Surfs the photographed Earth spherical arc using requestAnimationFrame
+   -------------------------------------------------------------------------- */
+.fts-sunburst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform;
+  /* Driven smoothly on 60fps/120fps RAF along the curved Earth route */
+  transition: none;
+}
+
+/* Compact Authentic Anamorphic Lens Flare Image (Softly Cut from Sides) */
+.fts-lens-flare-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: clamp(260px, 28vw, 420px);
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+  filter: contrast(1.15) brightness(1.22) saturate(1.1);
+  /* Smooth horizontal fade: cuts off the long flare streaks on left and right sides */
+  -webkit-mask-image: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 0, 0, 0.35) 15%, 
+    black 32%, 
+    black 68%, 
+    rgba(0, 0, 0, 0.35) 85%, 
+    transparent 100%
+  );
+  mask-image: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 0, 0, 0.35) 15%, 
+    black 32%, 
+    black 68%, 
+    rgba(0, 0, 0, 0.35) 85%, 
+    transparent 100%
+  );
+}
+
+/* Razor-sharp compact sunrise crest directly on the rim */
+.fts-sun-core {
+  position: absolute;
+  top: -4px;
+  left: -18px;
+  width: 36px;
+  height: 9px;
+  background: #ffffff;
+  border-radius: 50% 50% 0 0;
+  box-shadow:
+    0 0 10px 2px #ffffff,
+    0 0 20px 4px #fed7aa,
+    0 0 38px 8px #f97316,
+    0 0 58px 14px rgba(220, 70, 40, 0.65);
+  filter: blur(0.5px);
+  z-index: 4;
+}
+
+/* Remove oversized extra CSS streak so only the authentic lens flare shines */
+.fts-sun-flare-h {
+  display: none !important;
+}
+
+/* Compact horizontal dawn corona hugging the rim */
+.fts-sun-corona {
+  position: absolute;
+  top: -38px;
+  left: -120px;
+  width: 240px;
+  height: 58px;
+  background: radial-gradient(ellipse at 50% 80%, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(254, 215, 170, 0.88) 18%, 
+    rgba(249, 115, 60, 0.65) 40%, 
+    rgba(194, 65, 12, 0.3) 65%, 
+    transparent 100%
+  );
+  filter: blur(8px);
+  opacity: 0.95;
+  mix-blend-mode: screen;
+}
+
+/* Soft atmospheric haze rising above the dawn */
+.fts-sun-beam {
+  position: absolute;
+  top: -95px;
+  left: -110px;
+  width: 220px;
+  height: 100px;
+  background: radial-gradient(ellipse at 50% 100%, 
+    rgba(254, 215, 170, 0.22) 0%, 
+    rgba(249, 115, 60, 0.1) 45%, 
+    transparent 75%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile & Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .fts-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .fts-header-right {
+    max-width: 100%;
+    padding-top: 0;
+  }
+  .fts-col-title {
+    font-size: 2.1rem;
+  }
+  .fts-sun-flare-h {
+    width: 380px;
+    left: -190px;
+  }
+}
+
+@media (max-width: 720px) {
+  .fts-card {
+    padding: 36px 0 0;
+    border-radius: 0;
+  }
+  .fts-header,
+  .fts-columns {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .fts-title {
+    font-size: 2rem;
+  }
+  .fts-columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .fts-col {
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+  }
+  .fts-col.is-active {
+    background: rgba(245, 142, 51, 0.08);
+  }
+  .fts-col-title {
+    font-size: 2.2rem;
+  }
+  .fts-planet-stage {
+    height: 180px;
+  }
+  .fts-earth-img {
+    top: -50px;
+    min-width: 900px;
+  }
+  .fts-sun-flare-h {
+    width: 260px;
+    left: -130px;
+  }
+}
